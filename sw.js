@@ -1,4 +1,4 @@
-const CACHE_NAME = 'taman-ceria-islami-v7';
+const CACHE_NAME = 'taman-ceria-islami-v8';
 const ASSETS = [
   './',
   './index.html',

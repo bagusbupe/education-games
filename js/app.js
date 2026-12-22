@@ -205,6 +205,26 @@
     `;
 
     const heroCard = document.getElementById('hero-card-btn');
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let justSwiped = false;
+
+    const goPrev = () => {
+      audio.stopSpeaking();
+      audio.stopAnimalAudio();
+      audio.playTapPop();
+      slideIndex = (slideIndex - 1 + items.length) % items.length;
+      rerenderCurrentSingle();
+    };
+
+    const goNext = () => {
+      audio.stopSpeaking();
+      audio.stopAnimalAudio();
+      audio.playTapPop();
+      slideIndex = (slideIndex + 1) % items.length;
+      rerenderCurrentSingle();
+    };
+
     const triggerPlay = () => {
       heroCard.classList.remove('is-speaking');
       void heroCard.offsetWidth;
@@ -212,23 +232,35 @@
       onTapItem(item);
     };
 
-    heroCard.addEventListener('click', triggerPlay);
+    heroCard.addEventListener('touchstart', (e) => {
+      if (e.touches && e.touches.length === 1) {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        justSwiped = false;
+      }
+    }, { passive: true });
 
-    document.getElementById('btn-prev-slide').addEventListener('click', () => {
-      audio.stopSpeaking();
-      audio.stopAnimalAudio();
-      audio.playTapPop();
-      slideIndex = (slideIndex - 1 + items.length) % items.length;
-      rerenderCurrentSingle();
+    heroCard.addEventListener('touchend', (e) => {
+      if (!e.changedTouches || e.changedTouches.length === 0) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+        justSwiped = true;
+        if (dx < 0) goNext();
+        else goPrev();
+      }
+    }, { passive: true });
+
+    heroCard.addEventListener('click', () => {
+      if (justSwiped) {
+        justSwiped = false;
+        return;
+      }
+      triggerPlay();
     });
 
-    document.getElementById('btn-next-slide').addEventListener('click', () => {
-      audio.stopSpeaking();
-      audio.stopAnimalAudio();
-      audio.playTapPop();
-      slideIndex = (slideIndex + 1) % items.length;
-      rerenderCurrentSingle();
-    });
+    document.getElementById('btn-prev-slide').addEventListener('click', goPrev);
+    document.getElementById('btn-next-slide').addEventListener('click', goNext);
 
     // Otomatis bunyi saat kartu muncul agar balita langsung mendengar
     triggerPlay();
