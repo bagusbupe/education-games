@@ -1,0 +1,18 @@
+{
+  "name": "Taman Ceria Islami",
+  "short_name": "Taman Ceria",
+  "description": "Game edukasi Islami & suara hewan untuk anak usia 2+ tahun.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#dff5ee",
+  "theme_color": "#17a589",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#17a589" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Taman Ceria" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <title>Taman Ceria Islami — Game Edukasi Anak 2+ Tahun</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Amiri:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <span class="cloud cloud-1"></span>
+    <span class="cloud cloud-2"></span>
+    <span class="star-bg s1">✦</span>
+    <span class="star-bg s2">✦</span>
+    <span class="star-bg s3">✦</span>
+  </div>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <button id="btn-home" class="icon-btn hidden" aria-label="Kembali ke Beranda" title="Beranda">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>
+      </svg>
+    </button>
+
+    <div class="brand-pill" id="brand-title">
+      <span class="brand-moon">🌙</span>
+      <span>Taman Ceria Islami</span>
+    </div>
+
+    <div class="topbar-right">
+      <div class="star-counter" title="Bintang Kamu">
+        <span>⭐</span>
+        <span id="star-count">0</span>
+      </div>
+      <button id="btn-parent" class="icon-btn parent-btn" aria-label="Pengaturan Suara Orang Tua" title="Pengaturan Suara (Orang Tua)">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+          <line x1="12" y1="19" x2="12" y2="23"/>
+          <line x1="8" y1="23" x2="16" y2="23"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="app" class="app-container">
+    <!-- HOME SCREEN -->
+    <section id="screen-home" class="screen active">
+      <div class="welcome-banner">
+        <p class="salam-badge">Assalamu'alaikum, Anak Sholeh! 🌟</p>
+        <h1>Ayo Belajar &amp; Bermain!</h1>
+        <p class="subtitle">Sentuh gambar yang kamu suka untuk mendengar ceritanya</p>
+      </div>
+
+      <div class="mode-grid">
+        <button class="mode-card card-animals" data-mode="animals">
+          <div class="mode-icon-wrap" id="icon-mode-animals"></div>
+          <div class="mode-text">
+            <h2>Suara Hewan</h2>
+            <p>1 gambar besar + suara hewan asli</p>
+          </div>
+          <span class="play-badge">▶</span>
+        </button>
+
+        <button class="mode-card card-islamic" data-mode="islamic">
+          <div class="mode-icon-wrap" id="icon-mode-islamic"></div>
+          <div class="mode-text">
+            <h2>Kenal Benda Islami</h2>
+            <p>Masjid, Al-Qur'an, Sajadah &amp; Kurma</p>
+          </div>
+          <span class="play-badge">▶</span>
+        </button>
+
+        <button class="mode-card card-quiz" data-mode="quiz">
+          <div class="mode-icon-wrap" id="icon-mode-quiz"></div>
+          <div class="mode-text">
+            <h2>Tebak Gambar</h2>
+            <p>Cari gambar yang disebutkan!</p>
+          </div>
+          <span class="play-badge">▶</span>
+        </button>
+
+        <button class="mode-card card-hijaiyah" data-mode="hijaiyah">
+          <div class="mode-icon-wrap" id="icon-mode-hijaiyah"></div>
+          <div class="mode-text">
+            <h2>Huruf Hijaiyah</h2>
+            <p>Kenal Alif, Ba, Ta satu per satu</p>
+          </div>
+          <span class="play-badge">▶</span>
+        </button>
+
+        <button class="mode-card card-habits" data-mode="habits">
+          <div class="mode-icon-wrap" id="icon-mode-habits"></div>
+          <div class="mode-text">
+            <h2>Kebiasaan Baik</h2>
+            <p>Bismillah, Alhamdulillah &amp; Salam</p>
+          </div>
+          <span class="play-badge">▶</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- GAME STAGE SCREEN -->
+    <section id="screen-game" class="screen">
+      <div class="stage-header">
+        <button id="btn-repeat-voice" class="speak-pill" aria-label="Ulangi Suara">
+          <span class="speaker-wave">🔊</span>
+          <span id="stage-prompt-text">Sentuh gambarnya ya!</span>
+        </button>
+      </div>
+
+      <!-- Dynamic Game Content -->
+      <div id="game-board" class="game-board"></div>
+
+      <!-- Spoken Text Subtitle Box (Always visible for reading + future Voice Cloning script) -->
+      <div class="speech-caption-box" id="speech-caption-box">
+        <span class="caption-label">Teks Suara:</span>
+        <p id="speech-caption-text">Siap bermain!</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Celebration Overlay -->
+  <div id="celebration-overlay" class="celebration hidden" aria-hidden="true">
+    <div class="celebration-card">
+      <div class="big-star">🌟</div>
+      <h2 id="celebration-title">MasyaAllah, Pintar!</h2>
+      <p id="celebration-sub">+1 Bintang untukmu!</p>
+    </div>
+    <div id="confetti-layer" class="confetti-layer"></div>
+  </div>
+
+  <!-- Parent Voice Settings Modal -->
+  <div id="parent-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">🎙️ Pengaturan Suara (Orang Tua)</h3>
+        <button id="btn-close-modal" class="close-btn" aria-label="Tutup">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-info">
+          Saat ini game memakai <strong>Suara Browser + Efek Suara Hewan</strong>.
+          Arsitektur audio sudah terpisah di <code>js/audio.js</code> agar nanti suara Anda (<em>Voice Cloning</em>) bisa langsung dipasang.
+        </p>
+
+        <div class="setting-group">
+          <label for="voice-mode-select">Pilih Suara Utama (Real Voice):</label>
+          <select id="voice-mode-select">
+            <option value="gadis">👩 Suara Bunda — Gadis (Natural Indonesia)</option>
+            <option value="ardi">👨 Suara Ayah — Ardi (Natural Indonesia)</option>
+            <option value="browser">🌐 Suara Bawaan Browser</option>
+            <option value="silent-tts">🔇 Hanya Suara Hewan (Orang Tua Baca Sendiri)</option>
+            <option value="custom-demo">🎙️ Custom Voice Cloning (Suara Saya nanti)</option>
+          </select>
+        </div>
+
+        <div class="setting-group">
+          <label for="browser-voice-select">Pilih Suara Gratis yang Tersedia di Browser:</label>
+          <select id="browser-voice-select">
+            <option value="">Otomatis (Bahasa Indonesia Terbaik)</option>
+          </select>
+        </div>
+
+        <div class="setting-group">
+          <label for="voice-preset-select">Gaya / Karakter Suara:</label>
+          <select id="voice-preset-select">
+            <option value="bunda">Bunda Lembut (Default - Ramah Balita)</option>
+            <option value="kakak">Kakak Ceria (Lebih Tinggi &amp; Semangat)</option>
+            <option value="ayah">Ayah Hangat (Lebih Rendah &amp; Tenang)</option>
+          </select>
+        </div>
+
+        <div class="setting-group">
+          <label for="voice-speed">Kecepatan Bicara (Ramah Balita):</label>
+          <input type="range" id="voice-speed" min="0.7" max="1.15" step="0.05" value="0.9" />
+          <span id="voice-speed-val">0.9x</span>
+        </div>
+
+        <div class="setting-group">
+          <label for="test-voice-input">Uji Coba Teks ke Suara:</label>
+          <div class="test-row">
+            <input type="text" id="test-voice-input" value="MasyaAllah, anak pintar! Ayo sentuh gambar kucing!" />
+            <button id="btn-test-voice" class="primary-small-btn">Putar ▶</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/illustrations.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
